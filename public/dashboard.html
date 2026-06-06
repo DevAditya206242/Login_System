@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Secure Login System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <nav class="navbar">
+      <div class="navbar-content">
+        <h1>🔐 Secure Dashboard</h1>
+        <button id="logoutBtn" class="btn btn-danger">Logout</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="dashboard-content">
+        <!-- User Info Card -->
+        <div class="card">
+          <h2>👤 User Information</h2>
+          <div class="user-info">
+            <p><strong>Username:</strong> <span id="displayUsername">Loading...</span></p>
+            <p><strong>Email:</strong> <span id="displayEmail">Loading...</span></p>
+            <p><strong>2FA Status:</strong> <span id="display2FAStatus" class="status-badge">Loading...</span></p>
+          </div>
+        </div>
+
+        <!-- 2FA Management Card -->
+        <div class="card">
+          <h2>🔑 Two-Factor Authentication</h2>
+          <div id="twoFAStatus">
+            <p>Loading...</p>
+          </div>
+        </div>
+
+        <!-- Security Info Card -->
+        <div class="card">
+          <h2>🛡️ Security Information</h2>
+          <ul class="security-info">
+            <li>✅ Passwords are hashed using bcrypt (10 rounds)</li>
+            <li>✅ All inputs are validated and sanitized</li>
+            <li>✅ SQL injection protection with parameterized queries</li>
+            <li>✅ CSRF protection with secure session cookies</li>
+            <li>✅ Rate limiting on authentication endpoints</li>
+            <li>✅ HTTPS-only secure cookies in production</li>
+            <li>✅ Two-factor authentication with TOTP</li>
+          </ul>
+        </div>
+
+        <!-- Modals -->
+        <!-- Enable 2FA Modal -->
+        <div id="enable2FAModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeModal('enable2FAModal')">&times;</span>
+            <h2>Enable Two-Factor Authentication</h2>
+            
+            <div id="qrCodeContainer" class="qr-code-container" style="display: none;">
+              <p>Scan this QR code with your authenticator app:</p>
+              <img id="qrCode" src="" alt="QR Code">
+              <p class="secret-display">
+                <strong>Or enter this code manually:</strong><br>
+                <code id="secretCode"></code>
+              </p>
+              <button onclick="copyToClipboard()" class="btn btn-small">Copy Secret</button>
+            </div>
+
+            <div id="backup-codes" style="display: none;">
+              <p><strong>Backup Codes (Save these in a safe place):</strong></p>
+              <div class="backup-codes-list" id="backupCodesList"></div>
+              <button onclick="copyBackupCodes()" class="btn btn-small">Copy All Codes</button>
+            </div>
+
+            <form id="verify2FASetup" class="form" style="display: none;">
+              <div class="form-group">
+                <label for="verify2FACode">Enter 6-digit code from your authenticator:</label>
+                <input type="text" id="verify2FACode" name="code" required 
+                       placeholder="000000" maxlength="6" pattern="[0-9]{6}">
+              </div>
+              <button type="submit" class="btn btn-primary">Verify & Enable</button>
+              <div id="verify2FAError" class="error-message"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Disable 2FA Modal -->
+        <div id="disable2FAModal" class="modal">
+          <div class="modal-content">
+            <span class="close" onclick="closeModal('disable2FAModal')">&times;</span>
+            <h2>Disable Two-Factor Authentication</h2>
+            
+            <form id="disable2FA" class="form">
+              <p>Enter your 2FA code to confirm disabling:</p>
+              <div class="form-group">
+                <label for="disable2FACode">Authentication Code</label>
+                <input type="text" id="disable2FACode" name="code" required 
+                       placeholder="000000" maxlength="6" pattern="[0-9]{6}">
+              </div>
+              <button type="submit" class="btn btn-danger">Disable 2FA</button>
+              <div id="disable2FAError" class="error-message"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

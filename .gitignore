@@ -1,0 +1,13 @@
+node_modules/
+.env
+users.db
+*.log
+.DS_Store
+.vscode/
+.idea/
+dist/
+build/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

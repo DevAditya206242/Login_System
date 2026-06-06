@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Login System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="auth-container">
+      <!-- Login Form -->
+      <div id="loginForm" class="form-wrapper active">
+        <div class="form-header">
+          <h1>🔐 Secure Login</h1>
+          <p>Welcome back</p>
+        </div>
+
+        <form id="login" class="form">
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" name="username" required 
+                   placeholder="Enter your username" autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password" required 
+                   placeholder="Enter your password" autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Login</button>
+          <div id="loginError" class="error-message"></div>
+          <div id="loginSuccess" class="success-message"></div>
+        </form>
+
+        <p class="form-toggle">
+          Don't have an account? 
+          <a href="#" onclick="toggleForms(event)">Register</a>
+        </p>
+      </div>
+
+      <!-- 2FA Verification Form -->
+      <div id="twoFAForm" class="form-wrapper">
+        <div class="form-header">
+          <h1>🔑 Two-Factor Authentication</h1>
+          <p>Enter the code from your authenticator app</p>
+        </div>
+
+        <form id="twoFA" class="form">
+          <div class="form-group">
+            <label for="twoFACode">Authentication Code</label>
+            <input type="text" id="twoFACode" name="code" required 
+                   placeholder="000000" maxlength="6" pattern="[0-9]{6}">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Verify</button>
+          <div id="twoFAError" class="error-message"></div>
+        </form>
+
+        <p class="form-toggle">
+          <a href="#" onclick="backToLogin(event)">Back to Login</a>
+        </p>
+      </div>
+
+      <!-- Registration Form -->
+      <div id="registerForm" class="form-wrapper">
+        <div class="form-header">
+          <h1>📝 Create Account</h1>
+          <p>Join our secure platform</p>
+        </div>
+
+        <form id="register" class="form">
+          <div class="form-group">
+            <label for="registerUsername">Username</label>
+            <input type="text" id="registerUsername" name="username" required 
+                   placeholder="Choose a username (3-20 characters)" autocomplete="username">
+            <small>Must contain only letters, numbers, hyphens, and underscores</small>
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" name="email" required 
+                   placeholder="Enter your email" autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword" name="password" required 
+                   placeholder="Create a strong password">
+            <small>At least 8 characters with uppercase, lowercase, number, and special character</small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required 
+                   placeholder="Confirm your password">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Register</button>
+          <div id="registerError" class="error-message"></div>
+          <div id="registerSuccess" class="success-message"></div>
+        </form>
+
+        <p class="form-toggle">
+          Already have an account? 
+          <a href="#" onclick="toggleForms(event)">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
